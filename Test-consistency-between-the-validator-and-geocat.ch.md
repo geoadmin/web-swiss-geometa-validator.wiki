@@ -16,9 +16,9 @@ uuids_valid = geocat.get_uuids(valid_only=True)
 
 for uuid in random.sample(uuids_valid, TEST_FILES):
 
-    try:
-        md = geocat.get_metadata_from_mef(uuid=uuid)
-    except:
+    md = geocat.get_metadata_from_mef(uuid=uuid)
+
+    if md is None:
         continue
 
     files = [
@@ -36,9 +36,9 @@ for uuid in random.sample(uuids_valid, TEST_FILES):
 
 for uuid in random.sample(uuids_invalid, TEST_FILES):
 
-    try:
-        md = geocat.get_metadata_from_mef(uuid=uuid)
-    except:
+    md = geocat.get_metadata_from_mef(uuid=uuid)
+
+    if md is None:
         continue
 
     files = [
@@ -54,6 +54,8 @@ for uuid in random.sample(uuids_invalid, TEST_FILES):
     else:
         print(geopycat.utils.okgreen(f"{uuid} : passed"))
 ```
+
+
 #### Get validity report for one metadata
 ```python
 UUID = "bla-bla-bla"
