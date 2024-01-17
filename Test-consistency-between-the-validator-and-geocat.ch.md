@@ -7,7 +7,7 @@ import requests
 import geopycat
 import random
 
-TEST_FILES = 50
+TEST_FILES = 137
 
 geocat = geopycat.geocat(env="prod")
 uuids_invalid = geocat.get_uuids(q="valid:0")
@@ -16,7 +16,10 @@ uuids_valid = geocat.get_uuids(valid_only=True)
 
 for uuid in random.sample(uuids_valid, TEST_FILES):
 
-    md = geocat.get_metadata_from_mef(uuid=uuid)
+    try:
+        md = geocat.get_metadata_from_mef(uuid=uuid)
+    except:
+        continue
 
     files = [
         ('files', (uuid + ".xml", md))
@@ -33,7 +36,10 @@ for uuid in random.sample(uuids_valid, TEST_FILES):
 
 for uuid in random.sample(uuids_invalid, TEST_FILES):
 
-    md = geocat.get_metadata_from_mef(uuid=uuid)
+    try:
+        md = geocat.get_metadata_from_mef(uuid=uuid)
+    except:
+        continue
 
     files = [
         ('files', (uuid + ".xml", md))
