@@ -48,3 +48,19 @@ for uuid in random.sample(uuids_invalid, TEST_FILES):
     else:
         print(geopycat.utils.okgreen(f"{uuid} : passed"))
 ```
+#### Get validity report for one metadata
+```python
+UUID = "bla-bla-bla"
+
+md = geocat.get_metadata_from_mef(uuid=UUID)
+
+files = [
+    ('files', (UUID + ".xml", md))
+]
+
+r = requests.post(url="http://localhost:5000/api/validate",
+    files=files
+)
+
+print(r.json())
+```
