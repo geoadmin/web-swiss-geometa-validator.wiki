@@ -1,5 +1,5 @@
 ### Launch EC2 Instance
-* Choose an `Amazon Linux`
+* Choose an `Amazon Linux` `t2.micro` instance
 * Open port `80` (for traffic coming from http)
 * Open port `22` for ssh connection (by default)
 
