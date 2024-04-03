@@ -3,4 +3,3 @@
 ```bash
 npx @redocly/cli build-docs openapi.yaml -o web/browser/assets/api-doc.html
 ```
-3. Move (override) the newly generated `redoc-static.html` file to `home/static/redoc-static.html`
